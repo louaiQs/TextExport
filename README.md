@@ -55,7 +55,7 @@ int main(void)
 
 ## Project structure
 
-```
+```text
 textexport.h                 public API
 textexport.c                 library implementation (PDF, PNG, JPEG)
 third_party/stb_image_write.h  bundled JPEG encoder (v1.19, public domain / MIT)
@@ -66,6 +66,7 @@ tests/validate_outputs.py    independent validator using Pillow and PyMuPDF
 Makefile                     simple GNU Make / mingw32-make build
 CMakeLists.txt               CMake build and install rules
 .gitignore                   ignores build output
+```
 
 ## Building
 
@@ -75,7 +76,7 @@ Keep `textexport.c`, `textexport.h` and `third_party/stb_image_write.h` in the
 same relative layout as in this repository, then compile them together with
 your program:
 
-```
+```bash
 gcc -std=c99 -O2 -I. myapp.c textexport.c -o myapp -lm
 ```
 
@@ -84,7 +85,7 @@ not needed with MSVC.
 
 ### Make
 
-```
+```make
 make            # builds build/libtextexport.a and build/export_demo
 make example    # builds the example program only
 make test       # builds and runs the C tests, thread test and Python validator
@@ -96,7 +97,7 @@ shell. The Makefile rules use `/bin/sh` on Windows.
 
 ### CMake
 
-```
+```bash
 cmake -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
@@ -334,7 +335,7 @@ variants; passing `NULL` there is allowed.
 
 ## Testing
 
-```
+```bash
 make test
 ```
 
